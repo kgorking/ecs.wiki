@@ -44,17 +44,16 @@ clang will sometimes complain about nonsense ODR violations, caused by regular i
 ```cpp
 // A.cpp
 module;
-#include <memory>
+#include <execution>
 module M:A;
 
 // B.cpp
 module;
-#include <memory>
+#include <span>
 module M:B;
 ```
 Errors:
 * "error: 'std::align' has different definitions in different modules; definition in module 'M:A.<global>' first difference is function body"
-* "note: but in '' found a different body"
-Yes, '' is always empty in the note. Clang.
+* "note: but in '' found a different body" (yes, '' is always empty in the note. Clang.)
 
-If <memory> is included in other global scopes, it can sometimes lead to garbage ODR errors. Remove or add includes, and hope for the best.
+Here, 'std::align' is located in <memory>, so keep adding it to the affected files until clang shuts up about its bogus ODR violations.
