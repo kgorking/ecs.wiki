@@ -12,6 +12,7 @@ module test:partial; // The normal way to do it
 struct X {};
 
 // B.cpp
+module test:other_partial;
 import :partial;
 X x; // <-- 
 ```
