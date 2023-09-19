@@ -35,8 +35,7 @@ int main() {
 }
 ```
 Errors:
-* "error: no matching function for call to 'f()'" in A.cpp in f().
-
+* "error: no matching function for call to 'g()'"
 
 
 # ODR violations
