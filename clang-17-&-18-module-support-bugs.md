@@ -19,7 +19,7 @@ Errors:
 * "error: definition of 'X' must be imported from module 'test:partial' before it is required"
 * "note: definition here is not reachable"
 
-# Functions marked 'static' in modules are not accessible
+# Functions marked 'static' in modules cause errors
 clang will not tell you this, it will just say it can not find 'g()'
 
 ```cpp
