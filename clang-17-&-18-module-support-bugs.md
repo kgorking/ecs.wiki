@@ -39,6 +39,13 @@ Errors:
 
 
 
-#
+# ODR violations
+clang will sometimes complain about nonsense ODR violations, caused by regular includes in the module global scope.
+
 ```cpp
+module;
+#include <memory>
+module M;
 ```
+
+If <memory> is included in other global scopes, it can sometimes lead to garbage ODR errors. Remove unneeded includes, and hope for the best.
