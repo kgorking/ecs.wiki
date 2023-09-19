@@ -1,4 +1,4 @@
-These are notes for myself, because I *will* forget them in time.
+These are notes for myself.
 
 # "'X' is unreachable" or "module :partial needs to be imported to use type 'X'"
 Even if some type in a partial module is not exported, clang still needs an 'export' in front of the module declaration.
