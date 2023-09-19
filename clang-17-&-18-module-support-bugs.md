@@ -48,4 +48,4 @@ module;
 module M;
 ```
 
-If <memory> is included in other global scopes, it can sometimes lead to garbage ODR errors. Remove unneeded includes, and hope for the best.
+If <memory> is included in other global scopes, it can sometimes lead to garbage ODR errors. Remove unneeded includes, or manually add the headers where the offenders reside, and hope for the best.
