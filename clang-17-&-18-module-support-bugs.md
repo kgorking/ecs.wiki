@@ -43,9 +43,19 @@ Errors:
 clang will sometimes complain about nonsense ODR violations, caused by regular includes in the module global scope.
 
 ```cpp
+// A.cpp
 module;
 #include <memory>
-module M;
-```
+module M:A;
 
-If <memory> is included in other global scopes, it can sometimes lead to garbage ODR errors. Remove unneeded includes, or manually add the headers where the offenders reside, and hope for the best.
+// B.cpp
+module;
+#include <memory>
+module M:B;
+```
+Errors:
+* "error: 'std::align' has different definitions in different modules; definition in module 'M:A.<global>' first difference is function body"
+* "note: but in '' found a different body"
+Yes, '' is always empty in the note. Clang.
+
+If <memory> is included in other global scopes, it can sometimes lead to garbage ODR errors. Remove or add includes, and hope for the best.
